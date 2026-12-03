@@ -1,23 +1,23 @@
 /**
  * Real SchoolHub product / demo screenshots.
  * Files live in /public/images/screenshots/
- * Prefer `live-*` assets from the production app when available.
+ * Dashboard frames come from the local fictional demo, not a production school.
  * width/height keep frames at the capture’s natural aspect (no crop/zoom).
  */
 export const screenshots = {
   dashboard: {
-    src: "/images/screenshots/live-admin-dashboard.jpg",
-    width: 1024,
-    height: 478,
+    src: "/images/screenshots/local-admin-dashboard.png",
+    width: 1440,
+    height: 900,
     title: "Admin dashboard",
     description:
       "Licence, backups, SA-SAMS, learners, staff, classes, fees, enrolment trends and collections in one overview.",
     alt: "SchoolHub SA admin portal dashboard with metrics, enrolment chart and fee collection",
   },
   analytics: {
-    src: "/images/screenshots/live-admin-dashboard.jpg",
-    width: 1024,
-    height: 478,
+    src: "/images/screenshots/local-admin-dashboard.png",
+    width: 1440,
+    height: 900,
     title: "Enrolment & fee analytics",
     description:
       "Student enrolment trends and fee collection charts for leadership reporting.",
@@ -130,9 +130,9 @@ export const screenshots = {
     alt: "SchoolHub SA student homework assignment submission screen",
   },
   results: {
-    src: "/images/screenshots/live-admin-dashboard.jpg",
-    width: 1024,
-    height: 478,
+    src: "/images/screenshots/local-admin-dashboard.png",
+    width: 1440,
+    height: 900,
     title: "Reporting & analytics",
     description:
       "Enrolment trends and fee collection reporting from live institutional data.",
