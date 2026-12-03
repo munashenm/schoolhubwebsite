@@ -16,6 +16,10 @@ Options -MultiViews -Indexes
   RewriteCond %{HTTP_HOST} ^www\.schoolhubsa\.co\.za$ [NC]
   RewriteRule ^(.*)$ https://schoolhubsa.co.za/$1 [L,R=301]
 
+  # The form handler is a PHP file. A trailing slash makes the CGI return 404
+  # and drops the POST body. Rewrite that URL back to the file without a redirect.
+  RewriteRule ^form-handler\.php/$ /form-handler.php [L]
+
   # Trailing slash for Next.js static export directories
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
