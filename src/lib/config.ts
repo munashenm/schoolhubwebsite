@@ -28,8 +28,8 @@ export const siteConfig = {
   logo: {
     src: "/images/branding/schoolhub-sa-logo.png",
     alt: "SchoolHub SA",
-    width: 220,
-    height: 220,
+    width: 1200,
+    height: 341,
   },
   email: {
     sales: "sales@cyberdevelopers.co.za",
