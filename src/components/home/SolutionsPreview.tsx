@@ -29,7 +29,7 @@ const solutions = [
     href: "/solutions/multi-campus",
     title: "Multi-campus organisations",
     description:
-      "School and college groups operating across multiple sites with scoped campus access.",
+      "School and college groups. Recording several campuses is available. Group-wide administration is planned.",
   },
 ];
 

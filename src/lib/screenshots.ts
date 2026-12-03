@@ -1,269 +1,96 @@
 /**
- * Real SchoolHub product / demo screenshots.
- * Files live in /public/images/screenshots/
- * Dashboard frames come from the local fictional demo, not a production school.
- * width/height keep frames at the capture’s natural aspect (no crop/zoom).
+ * SchoolHub product screenshots.
+ * Captures are from the local fictional Cyber Developers College, at 1440×900.
+ * The admin dashboard file is the existing approved capture.
  */
+const capture = { width: 1440, height: 900 } as const;
+
+const lecturer = {
+  src: "/images/screenshots/local-lecturer-dashboard.webp",
+  ...capture,
+  title: "Lecturer portal",
+  description:
+    "Today’s classes, attendance, marks and messages for a lecturer at Cyber Developers College.",
+  alt: "SchoolHub SA lecturer portal for Cyber Developers College, showing today’s class, attendance and groups",
+} as const;
+
+const learner = {
+  src: "/images/screenshots/local-student-dashboard.webp",
+  ...capture,
+  title: "Learner portal",
+  description:
+    "The learner welcome screen, student card, attendance, fees and this week’s classes.",
+  alt: "SchoolHub SA learner dashboard for Cyber Developers College, with a welcome message and student card",
+} as const;
+
 export const screenshots = {
   dashboard: {
     src: "/images/screenshots/local-admin-dashboard.png",
-    width: 1440,
-    height: 900,
+    ...capture,
     title: "Admin dashboard",
     description:
-      "Licence, backups, SA-SAMS, learners, staff, classes, fees, enrolment trends and collections in one overview.",
-    alt: "SchoolHub SA admin portal dashboard with metrics, enrolment chart and fee collection",
+      "Licence, backups, learners, staff, classes and fees for Cyber Developers College.",
+    alt: "SchoolHub SA admin dashboard for Cyber Developers College with enrolment and fee charts",
   },
   analytics: {
     src: "/images/screenshots/local-admin-dashboard.png",
-    width: 1440,
-    height: 900,
-    title: "Enrolment & fee analytics",
+    ...capture,
+    title: "Enrolment and fee overview",
     description:
-      "Student enrolment trends and fee collection charts for leadership reporting.",
-    alt: "SchoolHub SA admin dashboard showing enrolment trend and fee collection charts",
-  },
-  institutions: {
-    src: "/images/screenshots/demo-01-open-institutions.png",
-    width: 1024,
-    height: 576,
-    title: "Institutions",
-    description: "Select and manage institutions on the platform.",
-    alt: "SchoolHub SA institutions selection screen",
+      "Enrolment trend and fee collection on the college admin dashboard.",
+    alt: "SchoolHub SA admin dashboard showing enrolment and fee collection for Cyber Developers College",
   },
   applications: {
-    src: "/images/screenshots/demo-02-apply-status.png",
-    width: 1024,
-    height: 576,
+    src: "/images/screenshots/local-admin-applications.webp",
+    ...capture,
     title: "Online applications",
-    description: "Track application status from submission through review.",
-    alt: "SchoolHub SA online application status screen",
-  },
-  enrolment: {
-    src: "/images/screenshots/demo-03-enrol-said.png",
-    width: 1024,
-    height: 576,
-    title: "Enrolment",
-    description: "Convert accepted applicants into enrolled learners.",
-    alt: "SchoolHub SA learner enrolment screen",
-  },
-  printCollect: {
-    src: "/images/screenshots/demo-04-collect-print.png",
-    width: 1024,
-    height: 576,
-    title: "Collect & print",
-    description: "Generate institutional documents when you need them.",
-    alt: "SchoolHub SA document collection and print workflow",
-  },
-  familyAcademics: {
-    src: "/images/screenshots/demo-05-family-academics.png",
-    width: 1024,
-    height: 576,
-    title: "Family academics",
-    description: "Parents and families follow academic progress.",
-    alt: "SchoolHub SA parent and family academics view",
-  },
-  parentFees: {
-    src: "/images/screenshots/demo-05-parent-pay.png",
-    width: 1024,
-    height: 576,
-    title: "Parent fees visibility",
-    description: "Fee information where enabled for guardians.",
-    alt: "SchoolHub SA parent portal fee payment view",
-  },
-  teacherRegister: {
-    src: "/images/screenshots/live-lecturer-dashboard.jpg",
-    width: 1024,
-    height: 478,
-    title: "Lecturer portal",
     description:
-      "Mark attendance, capture marks, open groups and message learners from one teaching workspace.",
-    alt: "SchoolHub SA lecturer portal dashboard with groups, attendance and marks actions",
+      "Admissions pipeline for fictional applicants at Cyber Developers College.",
+    alt: "SchoolHub SA online applications board with submitted and under-review applications",
   },
-  modules: {
-    src: "/images/screenshots/demo-07-optional-close.png",
-    width: 1024,
-    height: 576,
-    title: "Modular platform",
-    description: "Enable the modules your institution needs.",
-    alt: "SchoolHub SA modular platform overview",
-  },
-  saSams: {
-    src: "/images/screenshots/demo-08-sasams.png",
-    width: 1024,
-    height: 576,
-    title: "SA-SAMS roadmap",
-    description: "South African administration integration on the roadmap.",
-    alt: "SchoolHub SA SA-SAMS integration roadmap visual",
-  },
-  sla: {
-    src: "/images/screenshots/demo-09-sla.png",
-    width: 1024,
-    height: 576,
-    title: "Support & SLA",
-    description: "Service backed by Cyber Developers.",
-    alt: "SchoolHub SA service level agreement overview",
-  },
-  timetable: {
-    src: "/images/screenshots/demo-10-timetable.png",
-    width: 1024,
-    height: 576,
-    title: "Timetables",
-    description: "Class, learner and teacher / lecturer schedules.",
-    alt: "SchoolHub SA timetable management screen",
-  },
-  studentLogin: {
-    src: "/images/screenshots/live-student-login.jpg",
-    width: 1024,
-    height: 468,
-    title: "Student portal sign-in",
-    description:
-      "Institution-branded learner login with access to timetable, results, fees and notices.",
-    alt: "SchoolHub SA student portal login screen",
-  },
-  assignments: {
-    src: "/images/screenshots/demo-12-assignment.png",
-    width: 1024,
-    height: 576,
-    title: "Assignments",
-    description: "View, submit and track homework online.",
-    alt: "SchoolHub SA student homework assignment submission screen",
-  },
+  teacherRegister: lecturer,
   results: {
     src: "/images/screenshots/local-admin-dashboard.png",
-    width: 1440,
-    height: 900,
-    title: "Reporting & analytics",
+    ...capture,
+    title: "Institution overview",
     description:
-      "Enrolment trends and fee collection reporting from live institutional data.",
-    alt: "SchoolHub SA reporting charts for enrolment and fee collection",
+      "Leadership overview using the same operational records as the admin dashboard.",
+    alt: "SchoolHub SA admin overview for Cyber Developers College",
   },
-  messages: {
-    src: "/images/screenshots/demo-14-messages.png",
-    width: 1024,
-    height: 576,
-    title: "Internal messaging",
-    description: "Communication between educators and learners.",
-    alt: "SchoolHub SA internal messaging conversation screen",
+  timetable: {
+    src: "/images/screenshots/local-admin-timetable.webp",
+    ...capture,
+    title: "Academic timetable",
+    description:
+      "Published periods for a college class, with room and lecturer.",
+    alt: "SchoolHub SA timetable for class IT-4A at Cyber Developers College",
+  },
+  studentLogin: {
+    src: "/images/screenshots/local-student-login.webp",
+    ...capture,
+    title: "Learner sign-in",
+    description:
+      "Institution-branded learner sign-in. No password is shown.",
+    alt: "SchoolHub SA student sign-in page for Cyber Developers College with an empty password field",
   },
   payroll: {
-    src: "/images/screenshots/demo-15-payroll.png",
-    width: 1024,
-    height: 576,
-    title: "HR payroll",
-    description: "Payslip preview and payroll runs for staff.",
-    alt: "SchoolHub SA HR payroll and payslip preview screen",
-  },
-  paperSavings: {
-    src: "/images/screenshots/demo-16-paper-savings.png",
-    width: 1024,
-    height: 576,
-    title: "Less paper, better admin",
-    description: "Print when you need it — not a copy for every household.",
-    alt: "SchoolHub SA paper savings and digital documents promotion",
-  },
-  collegeStudent: {
-    src: "/images/screenshots/live-student-dashboard.jpg",
-    width: 1024,
-    height: 505,
-    title: "Student portal",
+    src: "/images/screenshots/local-admin-payroll.webp",
+    ...capture,
+    title: "Payroll",
     description:
-      "Attendance, averages, fees, assignments, timetable and academic progress for learners.",
-    alt: "SchoolHub SA student portal dashboard with student card, attendance and progress",
-  },
-  cloudHosted: {
-    src: "/images/screenshots/demo-18-cloud-hosted.png",
-    width: 1024,
-    height: 576,
-    title: "Cloud-hosted access",
-    description: "Work from campus or home in the browser.",
-    alt: "SchoolHub SA cloud-hosted dashboard accessed from laptop",
+      "Payroll settings for the college. Bank account numbers are not shown.",
+    alt: "SchoolHub SA payroll settings for Cyber Developers College, without bank account numbers",
   },
   backup: {
-    src: "/images/screenshots/live-backup-restore.jpg",
-    width: 1024,
-    height: 505,
-    title: "Backup & restore",
+    src: "/images/screenshots/local-admin-backup.webp",
+    ...capture,
+    title: "Backup and restore",
     description:
-      "Automatic cloud backups, offline packages, schedules and restore points from the admin portal.",
-    alt: "SchoolHub SA backup and restore screen with schedules and recent backups",
+      "Backup schedules and restore controls in the admin portal. A free trial does not create cloud backups.",
+    alt: "SchoolHub SA backup and restore screen for Cyber Developers College, showing schedules and trial limits",
   },
-  smsReminders: {
-    src: "/images/screenshots/demo-20-sms-reminders.png",
-    width: 1024,
-    height: 576,
-    title: "Fee reminders",
-    description: "Email and SMS fee reminder rules.",
-    alt: "SchoolHub SA finance fee reminders with SMS example",
-  },
-  cloudDocs: {
-    src: "/images/screenshots/demo-21-cloud-docs.png",
-    width: 1024,
-    height: 576,
-    title: "Document management",
-    description: "Institution documents hosted securely in the cloud.",
-    alt: "SchoolHub SA document uploads and cloud storage screen",
-  },
-  moreReasons: {
-    src: "/images/screenshots/demo-22-more-reasons.png",
-    width: 1024,
-    height: 576,
-    title: "Built for real institutions",
-    description:
-      "Auditability, role-based access, offline grace and multi-campus oversight.",
-    alt: "SchoolHub SA features including audit log, roles, offline grace and multi-campus",
-  },
-  visitors: {
-    src: "/images/screenshots/demo-23-visitors.png",
-    width: 1024,
-    height: 576,
-    title: "Visitors book",
-    description: "Sign in visitors and manage today's register.",
-    alt: "SchoolHub SA visitors book sign-in and today's visitors table",
-  },
-  leave: {
-    src: "/images/screenshots/demo-24-leave.png",
-    width: 1024,
-    height: 576,
-    title: "Leave management",
-    description: "Staff leave applications, approvals and balances.",
-    alt: "SchoolHub SA staff leave application and HR approval screen",
-  },
-  studentCard: {
-    src: "/images/screenshots/live-student-welcome.jpg",
-    width: 1024,
-    height: 471,
-    title: "Learner identity cards",
-    description:
-      "Student card with barcode for gate and office use, plus printable PDF.",
-    alt: "SchoolHub SA student portal showing barcode student card and metrics",
-  },
-  certificates: {
-    src: "/images/screenshots/demo-26-certificates.png",
-    width: 1024,
-    height: 576,
-    title: "Certificates",
-    description: "Issue and download certificates of completion.",
-    alt: "SchoolHub SA certificates issue and preview screen",
-  },
-  lecturerDashboard: {
-    src: "/images/screenshots/live-lecturer-dashboard.jpg",
-    width: 1024,
-    height: 478,
-    title: "Lecturer portal",
-    description:
-      "Teaching workspace for groups, attendance, marks and learner messaging.",
-    alt: "SchoolHub SA lecturer portal dashboard",
-  },
-  studentDashboard: {
-    src: "/images/screenshots/live-student-dashboard.jpg",
-    width: 1024,
-    height: 505,
-    title: "Student portal dashboard",
-    description:
-      "Learner overview with student card, attendance, fees, timetable and academic progress.",
-    alt: "SchoolHub SA student portal dashboard",
-  },
+  lecturerDashboard: lecturer,
+  studentDashboard: learner,
 } as const;
 
 export type ScreenshotKey = keyof typeof screenshots;

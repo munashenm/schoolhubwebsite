@@ -8,21 +8,16 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "Multi-Campus Management",
-  "Multi-campus school and college management for organisations operating across multiple sites — with campus-scoped access and consolidated reporting.",
+  "Planned multi-campus management for school and college groups. Campus records exist today. Group-wide administration and consolidated reporting are not a finished screen.",
   "/solutions/multi-campus",
 );
 
 const capabilities = [
-  "Multiple campuses under one organisation",
-  "Campus-specific student records",
-  "Campus-specific staff",
-  "Campus administrators",
-  "Classes / programmes by campus",
-  "Timetables by campus",
-  "Fees by campus (as finance modules roll out)",
-  "Attendance by campus",
-  "Reports by campus",
-  "Consolidated institution-wide reporting for authorised head-office users",
+  "More than one campus on an institution record, which exists today",
+  "Learners, staff and classes linked to a campus, which exists today",
+  "Campus administrators with access limited to one campus — planned",
+  "Timetables, fees and attendance reported per campus — planned",
+  "Consolidated reporting for a head office — planned",
 ];
 
 export default function MultiCampusPage() {
@@ -38,7 +33,7 @@ export default function MultiCampusPage() {
       <PageHero
         eyebrow="Solutions · Multi-campus"
         title="Multi-campus management for school and college groups"
-        description="Built for organisations operating from more than one site — with an Organisation → Campus hierarchy and scoped administrator access."
+        description="An institution can already record more than one campus. A head-office view across every campus, with campus-limited administrators, is planned."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Solutions", href: "/solutions" },
@@ -53,7 +48,7 @@ export default function MultiCampusPage() {
           <div className="grid gap-10 lg:grid-cols-2">
             <SectionHeading
               title="One organisation. Multiple campuses."
-              description="Head-office users see aggregated information. Campus administrators only see permitted campus information. Architecture supports Organisation → Campus A / B / C."
+              description="The list below separates what an institution can record now from the group administration that is still planned."
             />
             <div>
               <FeatureList items={capabilities} />

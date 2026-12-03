@@ -66,7 +66,7 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Solutions"
         title="Configured for how your institution operates"
-        description="SchoolHub serves schools, colleges, training institutions and multi-campus organisations — with terminology that fits schools and colleges without forcing one model on the other."
+        description="SchoolHub serves schools, colleges and training institutions. Group-wide multi-campus administration is planned."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Solutions" },
