@@ -167,6 +167,10 @@ function storeEnquiry($secret, $payload) {
     return 'unreachable';
   }
   if ($status >= 200 && $status < 300) {
+    $decoded = json_decode((string) $response, true);
+    if (is_array($decoded) && !empty($decoded['duplicate'])) {
+      return 'duplicate';
+    }
     return 'stored';
   }
   if ($status === 401) {
@@ -255,6 +259,7 @@ if ($isDemo) {
 }
 $secret = enquirySecret();
 $stored = false;
+$storage = '';
 if ($secret === '') {
   recordEnquiryFailure('not_configured');
 } elseif (tooManySubmissions($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
@@ -273,13 +278,16 @@ if ($secret === '') {
     'estimatedLearners' => $learners,
     'message' => $message,
   ]);
-  $stored = $storage === 'stored';
+  $stored = $storage === 'stored' || $storage === 'duplicate';
   if (!$stored) {
     recordEnquiryFailure($storage);
   }
 }
 
-$sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
+$sent = false;
+if ($storage !== 'duplicate') {
+  $sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
+}
 $result = enquiryOutcome($stored, (bool) $sent);
 http_response_code($result['status']);
 echo json_encode($result);
