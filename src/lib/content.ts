@@ -89,7 +89,7 @@ export const homeProductAreas = [
       "Statements & receipts",
       "Finance reporting",
       "Staff & leave management",
-      "Payroll (planned)",
+      "Payroll runs and payslips",
     ],
   },
   {
@@ -301,7 +301,7 @@ export const featureCategories = [
     sections: [
       {
         title: "Finance management",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Institution finance dashboard",
           "Income & expenses",
@@ -309,13 +309,13 @@ export const featureCategories = [
           "Student accounts",
           "Invoices, statements & receipts",
           "Outstanding balances",
-          "Campus and institution-wide finance reporting",
+          "Institution finance reporting",
         ],
         note: "Full accounting capabilities are not claimed until implemented. Multi-currency and multi-year finance are architectural targets.",
       },
       {
         title: "Fees collection",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Fee structures by grade / programme / student",
           "Balances, statements & receipts",
@@ -335,7 +335,7 @@ export const featureCategories = [
     sections: [
       {
         title: "Staff management",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Staff profiles & employment information",
           "Departments & roles",
@@ -346,7 +346,7 @@ export const featureCategories = [
       },
       {
         title: "Leave application",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Leave requests by type and date",
           "Approval / rejection workflow",
@@ -356,7 +356,7 @@ export const featureCategories = [
       },
       {
         title: "Payroll",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Salary profiles",
           "Earnings, deductions & allowances",
@@ -395,7 +395,7 @@ export const featureCategories = [
       },
       {
         title: "Finance & admissions reports",
-        status: "planned" as CapabilityStatus,
+        status: "available" as CapabilityStatus,
         items: [
           "Fee collection & outstanding balances",
           "Income / expenses / payment history",
@@ -565,11 +565,11 @@ export const moduleGroups: {
     title: "Business modules",
     description: "Commercial and people-operations capabilities.",
     items: [
-      { title: "Fees", description: "Fee structures, balances, statements and tracking.", status: "planned", href: "/features#finance" },
-      { title: "Finance", description: "Institution finance dashboards and reporting.", status: "planned", href: "/features#finance" },
-      { title: "Payroll", description: "Payslips and payroll periods with country-aware architecture.", status: "planned", href: "/features#hr-payroll" },
-      { title: "HR", description: "Staff profiles, departments and employment records.", status: "planned", href: "/features#hr-payroll" },
-      { title: "Leave", description: "Leave requests, approvals and history.", status: "planned", href: "/features#hr-payroll" },
+      { title: "Fees", description: "Fee structures, balances, statements and tracking.", status: "available", href: "/features#finance" },
+      { title: "Finance", description: "Institution finance dashboards and reporting.", status: "available", href: "/features#finance" },
+      { title: "Payroll", description: "Payroll settings, pay runs and payslips. Statutory tax tables are not claimed as complete.", status: "available", href: "/features#hr-payroll" },
+      { title: "HR", description: "Staff profiles, departments and employment records.", status: "available", href: "/features#hr-payroll" },
+      { title: "Leave", description: "Leave requests, approvals and history.", status: "available", href: "/features#hr-payroll" },
     ],
   },
   {

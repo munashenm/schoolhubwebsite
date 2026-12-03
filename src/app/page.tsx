@@ -20,7 +20,6 @@ import {
 import { TrustMarkets } from "@/components/home/TrustMarkets";
 import { FinalCta, JsonLd } from "@/components/ui/PagePrimitives";
 import { Button } from "@/components/ui/Button";
-import { ProductScreenshot } from "@/components/ui/ProductScreenshot";
 import {
   Container,
   Section,
@@ -28,7 +27,7 @@ import {
 } from "@/components/ui/Section";
 import { StoreBadges } from "@/components/ui/StoreBadges";
 import { siteConfig } from "@/lib/config";
-import { screenshots } from "@/lib/screenshots";
+import { Cloud, Monitor, School } from "lucide-react";
 import { faqJsonLd } from "@/lib/seo";
 
 const homeFaqs = [
@@ -93,12 +92,12 @@ export default function HomePage() {
       <InternationalSection />
 
       <Section>
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
+        <Container>
+          <div className="max-w-3xl">
             <SectionHeading
               eyebrow="Cloud access"
               title="Work from campus or home"
-              description="SchoolHub is browser-based and cloud-hosted — so your teams are not tied to a single office computer or on-premise server rack."
+              description="SchoolHub is used in a browser. It is hosted for the institution, so teams are not tied to one office computer or a school server room."
             />
             <div className="mt-8">
               <Button href={siteConfig.cta.primary.href}>
@@ -106,14 +105,31 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
-          <ProductScreenshot
-            src={screenshots.cloudHosted.src}
-            title={screenshots.cloudHosted.title}
-            description={screenshots.cloudHosted.description}
-            alt={screenshots.cloudHosted.alt}
-            width={screenshots.cloudHosted.width}
-            height={screenshots.cloudHosted.height}
-          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                icon: Monitor,
+                title: "Browser access",
+                text: "Staff, learners and parents sign in from a browser at campus or at home.",
+              },
+              {
+                icon: Cloud,
+                title: "Hosted platform",
+                text: "SchoolHub is hosted for the institution. There is no school server room to maintain.",
+              },
+              {
+                icon: School,
+                title: "One institution record",
+                text: "The college or school works from its own record, with roles deciding who can open it.",
+              },
+            ].map((point) => (
+              <li key={point.title} className="rounded-xl border border-border bg-surface p-4">
+                <point.icon className="h-5 w-5 text-brand" aria-hidden />
+                <h3 className="mt-3 text-sm font-semibold text-ink">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{point.text}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 

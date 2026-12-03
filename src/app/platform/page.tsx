@@ -104,8 +104,8 @@ export default function PlatformPage() {
           </div>
           <p className="mt-4 max-w-3xl text-muted">
             Browser-based access, centralised information and secure sign-in —
-            without depending on a single school computer. Supports multi-location
-            and multi-campus institutions. SchoolHub Mobile is available for
+            Supports schools and colleges in more than one location. Group-wide
+            multi-campus administration is planned. SchoolHub Mobile is available for
             Android on Google Play.
           </p>
           <div className="mt-6">

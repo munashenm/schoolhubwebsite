@@ -1,4 +1,8 @@
+import { ClipboardList, KeyRound, Shield, Building2 } from "lucide-react";
 import { FeatureSpotlight } from "@/components/home/FeatureSpotlight";
+import { Button } from "@/components/ui/Button";
+import { FeatureList } from "@/components/ui/PagePrimitives";
+import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { admissionsFeatures } from "@/lib/content";
 import { screenshots } from "@/lib/screenshots";
 
@@ -89,27 +93,70 @@ export function ReportingSpotlight() {
 }
 
 const multiCampusItems = [
-  "Multiple campuses under one organisation",
-  "Campus-scoped student and staff records",
-  "Campus administrators with limited access",
-  "Classes, programmes and timetables by campus",
-  "Campus-level and consolidated reporting",
-  "Head-office oversight for authorised Super Admins",
+  "An institution can record more than one campus",
+  "Learners, staff and classes can be linked to a campus",
+  "Organisation-wide group administration is still planned",
+] as const;
+
+const institutionPoints = [
+  {
+    title: "Security and audit trails",
+    description:
+      "Important actions are written to the institution audit log with the person, action and time. The log is an operational record. It is not a certificate of POPIA compliance.",
+    icon: ClipboardList,
+  },
+  {
+    title: "Role-based access",
+    description:
+      "Each account has a role, and the role decides which records it can open. A teacher does not receive the finance tools assigned to finance staff.",
+    icon: KeyRound,
+  },
+  {
+    title: "Licence grace during an interruption",
+    description:
+      "If the licence cannot be rechecked, the institution keeps its current licence for the configured grace period. This does not make the whole platform work offline.",
+    icon: Shield,
+  },
+  {
+    title: "Campus records",
+    description:
+      "A school or college can keep more than one campus on its record and attach people and classes to a campus. A group-wide super admin view is planned, not a current screen.",
+    icon: Building2,
+  },
 ] as const;
 
 export function MultiCampusSpotlight() {
   return (
-    <FeatureSpotlight
-      id="multi-campus"
-      eyebrow="Multi-campus · roadmap"
-      title="Built for institution groups — rolling out by design"
-      description="SchoolHub’s architecture targets Organisation → Campus A / B / C with campus-scoped records and central oversight. Multi-campus administration is on the product roadmap for school and college groups."
-      items={multiCampusItems}
-      screenshot={screenshots.moreReasons}
-      tone="soft"
-      ctaHref="/solutions/multi-campus"
-      ctaLabel="Explore multi-campus plans"
-      note="Status: planned. Discuss multi-campus timing and scope with Cyber Developers during your demo."
-    />
+    <Section id="multi-campus" tone="soft">
+      <Container>
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <SectionHeading
+              eyebrow="Multi-campus · roadmap"
+              title="Campus records now, group oversight later"
+              description="An institution can record its campuses and link learners, staff and classes to one. A single group dashboard across every campus is on the roadmap."
+            />
+            <div className="mt-8">
+              <FeatureList items={multiCampusItems} />
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted-soft">
+              Discuss multi-campus timing with Cyber Developers during your demonstration.
+            </p>
+            <div className="mt-8">
+              <Button href="/solutions/multi-campus">Explore multi-campus plans</Button>
+            </div>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {institutionPoints.map((point) => (
+              <li key={point.title} className="rounded-xl border border-border bg-surface p-4">
+                <point.icon className="h-5 w-5 text-brand" aria-hidden />
+                <h3 className="mt-3 text-sm font-semibold text-ink">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{point.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
   );
 }
