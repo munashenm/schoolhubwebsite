@@ -64,7 +64,8 @@ Pushing to `main` runs GitHub Actions, which builds the site and publishes the s
 1. In cPanel → **Git Version Control**, clone (or open) this repository into a folder such as `schoolhubwebsite`.
 2. Set the deployment branch to **`cpanel-deploy`** (not `main`).
 3. Deploy / pull into the document root for **schoolhubsa.co.za** (usually `public_html` or the domain’s addon domain folder).
-4. Confirm `.htaccess` is present in the web root after deploy.
+4. Confirm `.htaccess` and `form-handler.php` are present in the web root after deploy.
+5. Confirm `POST /form-handler.php` is handled by PHP and is not redirected to `/form-handler.php/`. A trailing slash makes Apache return 404 and drops the enquiry. Publishing `cpanel-deploy` on GitHub does not update the live site until cPanel pulls that branch into the domain document root.
 
 Manual local static build:
 
