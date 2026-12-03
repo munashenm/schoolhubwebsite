@@ -40,10 +40,8 @@ export default function AboutPage() {
             management layer in one product.
           </p>
           <p>
-            The product serves institutions in South Africa, Zimbabwe, Namibia,
-            Botswana and across wider Africa, with relevance for European and
-            international private schools and colleges. The name remains{" "}
-            {siteConfig.name}; the market is not limited to one country.
+            The product is positioned for schools, colleges, TVETs and training
+            centres in South Africa. The name remains {siteConfig.name}.
           </p>
         </Container>
       </Section>

@@ -35,9 +35,8 @@ export function SecurityPreview() {
             </div>
             <p className="mt-8 max-w-3xl text-sm text-muted">
               Deployments can be configured with POPIA-conscious data-handling
-              practices for South Africa and GDPR-conscious practices for European
-              institutions. This describes engineering posture — not a formal legal
-              certification claim.
+              practices for South African institutions. This describes engineering
+              posture — not a formal legal certification claim.
             </p>
             <div className="mt-6">
               <Button href="/security" variant="secondary">

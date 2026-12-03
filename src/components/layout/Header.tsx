@@ -26,7 +26,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
       <Link
         href={item.href || "/"}
         className={cn(
-          "rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors",
+          "inline-flex min-h-11 items-center rounded-md px-2.5 text-[13px] font-medium transition-colors",
           active
             ? "bg-brand-soft text-brand-strong"
             : "text-ink-soft hover:bg-black/[0.03] hover:text-ink",
@@ -42,7 +42,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
       <Link
         href={item.href || item.children[0].href}
         className={cn(
-          "inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors",
+          "inline-flex min-h-11 items-center gap-1 rounded-md px-2.5 text-[13px] font-medium transition-colors",
           active
             ? "bg-brand-soft text-brand-strong"
             : "text-ink-soft hover:bg-black/[0.03] hover:text-ink",
@@ -60,7 +60,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
                 href={child.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-black/[0.03] hover:text-ink"
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm text-ink-soft hover:bg-black/[0.03] hover:text-ink"
               >
                 {child.label}
               </a>
@@ -68,7 +68,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
               <Link
                 key={child.href + child.label}
                 href={child.href}
-                className="block rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-black/[0.03] hover:text-ink"
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm text-ink-soft hover:bg-black/[0.03] hover:text-ink"
               >
                 <span className="font-medium text-ink">{child.label}</span>
                 {child.description ? (
@@ -129,14 +129,14 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button href={siteConfig.cta.primary.href} size="sm">
+          <Button href={siteConfig.cta.primary.href} size="md">
             {siteConfig.cta.primary.label}
           </Button>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -161,7 +161,7 @@ export function Header() {
                   <>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-ink"
+                      className="flex min-h-11 w-full items-center justify-between rounded-md px-3 text-sm font-medium text-ink"
                       onClick={() =>
                         setExpanded((v) => (v === item.label ? null : item.label))
                       }
@@ -204,7 +204,7 @@ export function Header() {
                 ) : (
                   <Link
                     href={item.href || "/"}
-                    className="block rounded-md px-3 py-2.5 text-sm font-medium text-ink-soft hover:text-ink"
+                    className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-ink-soft hover:text-ink"
                   >
                     {item.label}
                   </Link>

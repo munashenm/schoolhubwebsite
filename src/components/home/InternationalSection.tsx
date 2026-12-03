@@ -23,16 +23,15 @@ export function InternationalSection() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
-            eyebrow="Multi-country capability"
-            title="Built for more than one education system"
-            description="SchoolHub can be configured for institutions with different academic calendars, grade structures, assessment models and reporting needs — across Africa and for European and international private schools and colleges."
+            eyebrow="South Africa"
+            title="Schools, colleges and training centres"
+            description="SchoolHub is configured for South African institutions: CAPS and NSC schools, colleges and TVETs, and training centres, with ZAR fees and POPIA-conscious administration."
           />
           <div>
             <p className="text-sm leading-relaxed text-muted">
-              We do not claim that every national education regulation is already
-              fully integrated. We do build a configurable platform that
-              institutions in different countries can adapt to their operating
-              model.
+              Academic years, grades, terms and assessment structures can be
+              set for the institution. This is not a claim that every provincial
+              regulation is already integrated.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {configurable.map((item) => (
@@ -45,12 +44,7 @@ export function InternationalSection() {
               ))}
             </ul>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {[
-                ...siteConfig.markets.primary,
-                "Wider Africa",
-                "Europe",
-                "International",
-              ].map((market) => (
+              {siteConfig.markets.display.map((market) => (
                 <div
                   key={market}
                   className="rounded-lg border border-border bg-surface px-3 py-3 text-sm font-medium text-ink"

@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/config";
 
 const API = `${siteConfig.applicationUrl}/api/privacy/deletion-requests`;
-const inputClass = "mt-1.5 w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-[var(--ring)]";
+const inputClass = "mt-1.5 min-h-11 w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-[var(--ring)]";
 const labelClass = "block text-sm font-medium text-ink";
 const actionClass = "inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-60";
 

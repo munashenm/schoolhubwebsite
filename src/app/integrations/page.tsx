@@ -26,7 +26,7 @@ export default function IntegrationsPage() {
       <PageHero
         eyebrow="Integrations"
         title="Connect SchoolHub to how your institution already works"
-        description="SMS and email are available. SA-SAMS, payments and access control follow a clear roadmap — without unsupported certification claims."
+        description="SMS, email and card payments are available when the school enables them. SA-SAMS and hardware access control are not certified or operational claims."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Integrations" },
@@ -73,9 +73,7 @@ export default function IntegrationsPage() {
                 {siteConfig.saSams.detail}
               </p>
               <p className="mt-4 text-xs text-muted-soft">
-                Update wording in <code>src/lib/config.ts</code> when integration
-                goes live. Do not claim government certification unless formally
-                obtained.
+                This is not a claim of government certification.
               </p>
             </div>
           ) : null}

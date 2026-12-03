@@ -74,11 +74,6 @@ export default function SecurityPage() {
               formal POPIA certification.
             </p>
             <p>
-              For European customers, deployments can be configured with
-              GDPR-conscious data-handling practices. This is not a claim of
-              GDPR certification.
-            </p>
-            <p>
               We do not claim ISO 27001, SOC 2 or similar certifications on this
               website unless they have been formally obtained and verified.
             </p>
