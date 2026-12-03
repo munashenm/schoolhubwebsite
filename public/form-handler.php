@@ -3,6 +3,23 @@
  * SchoolHub SA contact / demo form handler for cPanel static hosting.
  * Posts JSON or form-urlencoded fields and emails sales.
  */
+if (PHP_SAPI === 'cli') {
+  $checks = [
+    [true, true, 200],
+    [true, false, 200],
+    [false, true, 200],
+    [false, false, 500],
+  ];
+  foreach ($checks as $check) {
+    $result = enquiryOutcome($check[0], $check[1]);
+    if ($result['status'] !== $check[2]) {
+      fwrite(STDERR, "enquiry outcome mismatch\n");
+      exit(1);
+    }
+  }
+  exit(0);
+}
+
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
@@ -20,6 +37,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $raw = file_get_contents('php://input');
+if (strlen($raw) > 12000) {
+  http_response_code(413);
+  echo json_encode(['ok' => false, 'error' => 'This submission is too large.']);
+  exit;
+}
 $data = [];
 $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
 
@@ -46,6 +68,114 @@ function clean($value, $max = 2000) {
     $value = substr($value, 0, $max);
   }
   return $value;
+}
+
+function enquiryOutcome($stored, $emailed) {
+  if ($stored || $emailed) {
+    return ['status' => 200, 'ok' => true];
+  }
+  return [
+    'status' => 500,
+    'ok' => false,
+    'error' => 'Unable to send your message right now. Please email sales@cyberdevelopers.co.za or call 087 550 1813.',
+  ];
+}
+
+function enquirySecret() {
+  $candidates = [];
+  $configured = getenv('SCHOOLHUB_ENQUIRY_SECRET_FILE');
+  if (is_string($configured) && $configured !== '') {
+    $candidates[] = $configured;
+  }
+  $home = getenv('HOME');
+  if (is_string($home) && $home !== '') {
+    $candidates[] = $home . '/schoolhub-enquiry.secret';
+  }
+  foreach ($candidates as $path) {
+    if (!is_file($path)) {
+      continue;
+    }
+    $secretFile = realpath($path);
+    $publicDir = realpath(__DIR__);
+    if (!$secretFile || ($publicDir && strpos($secretFile, $publicDir) === 0)) {
+      continue;
+    }
+    $secret = trim((string) file_get_contents($secretFile));
+    if ($secret !== '') {
+      return $secret;
+    }
+  }
+  return '';
+}
+
+function recordEnquiryFailure($code) {
+  $code = preg_replace('/[^a-z0-9_]/', '', (string) $code);
+  $home = getenv('HOME');
+  $dir = (is_string($home) && $home !== '') ? $home . '/schoolhub-private' : '';
+  if ($dir === '' || (is_dir($dir) === false && @mkdir($dir, 0700, true) === false)) {
+    return;
+  }
+  $publicDir = realpath(__DIR__);
+  $realDir = realpath($dir);
+  if ($publicDir && $realDir && strpos($realDir, $publicDir) === 0) {
+    return;
+  }
+  @file_put_contents($realDir . '/enquiry-failures.log', gmdate('c') . " enquiry_storage {$code}\n", FILE_APPEND | LOCK_EX);
+}
+
+function tooManySubmissions($ip) {
+  $file = sys_get_temp_dir() . '/schoolhub-enquiry-' . hash('sha256', (string) $ip);
+  $now = time();
+  $hits = [];
+  if (is_file($file)) {
+    $hits = array_values(array_filter(array_map('intval', file($file, FILE_IGNORE_NEW_LINES)), function ($time) use ($now) {
+      return $time > $now - 900;
+    }));
+  }
+  $hits[] = $now;
+  @file_put_contents($file, implode("\n", array_slice($hits, -20)));
+  return count($hits) > 8;
+}
+
+function storeEnquiry($secret, $payload) {
+  $url = getenv('SCHOOLHUB_ENQUIRY_URL');
+  if (!is_string($url) || $url === '') {
+    $url = 'https://app.schoolhubsa.co.za/api/platform/enquiries';
+  }
+  $body = json_encode($payload);
+  $timestamp = (string) time();
+  $signature = hash_hmac('sha256', $timestamp . '.' . $body, $secret);
+  if (!function_exists('curl_init')) {
+    return 'unavailable';
+  }
+  $ch = curl_init($url);
+  curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => $body,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 8,
+    CURLOPT_HTTPHEADER => [
+      'Content-Type: application/json',
+      'X-SchoolHub-Timestamp: ' . $timestamp,
+      'X-SchoolHub-Signature: ' . $signature,
+    ],
+  ]);
+  $response = curl_exec($ch);
+  $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  if ($response === false) {
+    return 'unreachable';
+  }
+  if ($status >= 200 && $status < 300) {
+    return 'stored';
+  }
+  if ($status === 401) {
+    return 'unauthorized';
+  }
+  if ($status === 413 || $status === 400) {
+    return 'rejected';
+  }
+  return 'unavailable';
 }
 
 $formType = clean($data['formType'] ?? 'contact', 40);
@@ -115,16 +245,41 @@ $headers = [
   'X-Mailer: SchoolHub-Form-Handler',
 ];
 
-$sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
-
-if (!$sent) {
-  http_response_code(500);
-  echo json_encode([
-    'ok' => false,
-    'error' => 'Unable to send your message right now. Please email sales@cyberdevelopers.co.za or call 087 550 1813.',
+$submission = clean($data['submissionId'] ?? '', 80);
+if (!preg_match('/^[A-Za-z0-9_-]{8,80}$/', $submission)) {
+  $submission = bin2hex(random_bytes(16));
+}
+$requestType = 'contact';
+if ($isDemo) {
+  $requestType = strtolower($enquiryType) === 'trial' ? 'trial' : 'demo';
+}
+$secret = enquirySecret();
+$stored = false;
+if ($secret === '') {
+  recordEnquiryFailure('not_configured');
+} elseif (tooManySubmissions($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
+  recordEnquiryFailure('rate_limited');
+} else {
+  $storage = storeEnquiry($secret, [
+    'enquiryKey' => $submission,
+    'requestType' => $requestType,
+    'institutionName' => $institution,
+    'institutionType' => $institutionType,
+    'contactName' => $name,
+    'contactEmail' => $email,
+    'contactPhone' => $phone,
+    'province' => $country !== '' ? $country : '',
+    'location' => $country,
+    'estimatedLearners' => $learners,
+    'message' => $message,
   ]);
-  exit;
+  $stored = $storage === 'stored';
+  if (!$stored) {
+    recordEnquiryFailure($storage);
+  }
 }
 
-http_response_code(200);
-echo json_encode(['ok' => true]);
+$sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
+$result = enquiryOutcome($stored, (bool) $sent);
+http_response_code($result['status']);
+echo json_encode($result);

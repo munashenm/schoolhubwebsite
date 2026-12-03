@@ -88,6 +88,13 @@ export function applicationPrivacySections(): PrivacySection[] {
       ],
     },
     {
+      heading: "Website enquiries",
+      paragraphs: [
+        `A demonstration or trial request sent from the public website stores the details the person chooses to provide: name, email, telephone, institution, location, an approximate learner count and the message. The request is also emailed to sales@cyberdevelopers.co.za.`,
+        `A website request does not create a school, a portal account or a licence, and it does not activate a trial. An authorised SchoolHub administrator reviews it. A trial is issued only through the existing licence process after that review.`,
+      ],
+    },
+    {
       heading: "Rights, retention and contact",
       paragraphs: [
         `A person can ask the institution for access or correction. Authorised staff can export a learner's record. A deletion or account-closure request can be sent at ${DELETION_REQUEST_PATH} without installing the app, and from Account security after sign-in.`,
