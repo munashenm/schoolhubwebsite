@@ -30,9 +30,7 @@ Central product/config lives in `src/lib/config.ts`:
 - Application & company URLs
 - Contact emails
 - SA-SAMS wording / status
-- Pricing enablement and plan amounts
-
-Set `pricing.enabled` to `true` only when commercial rates are confirmed.
+- The published standard rate: R7 per active learner per month, excluding VAT
 
 ## Screenshots
 

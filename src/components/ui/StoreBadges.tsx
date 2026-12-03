@@ -1,21 +1,9 @@
+import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type StoreBadgesProps = {
   className?: string;
 };
-
-function AppleIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden
-      className={cn("h-6 w-6", className)}
-      fill="currentColor"
-    >
-      <path d="M16.365 1.43c0 1.14-.418 2.2-1.176 3.02-.78.85-2.07 1.51-3.18 1.42-.13-1.1.4-2.25 1.15-3.05.78-.85 2.15-1.47 3.2-1.39zM20.5 17.2c-.56 1.28-.83 1.85-1.55 2.98-.99 1.55-2.39 3.48-4.13 3.5-1.54.02-1.94-.99-4.04-.98-2.1.01-2.54 1-4.08.98-1.74-.02-3.07-1.76-4.06-3.31C.64 17.2-.7 12.66.98 9.57c.92-1.7 2.57-2.77 4.35-2.8 1.62-.03 3.15 1.09 4.04 1.09.88 0 2.72-1.35 4.59-1.15.78.03 2.97.31 4.38 2.36-3.71 2.03-3.11 7.32.16 8.13z" />
-    </svg>
-  );
-}
 
 function AndroidIcon({ className }: { className?: string }) {
   return (
@@ -33,23 +21,11 @@ function AndroidIcon({ className }: { className?: string }) {
 export function StoreBadges({ className }: StoreBadgesProps) {
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
-      <div
-        className="inline-flex min-w-[9.5rem] items-center gap-3 rounded-xl border border-border bg-ink px-4 py-3 text-white"
-        role="img"
-        aria-label="SchoolHub on the App Store for iOS"
-      >
-        <AppleIcon className="h-7 w-7 shrink-0" />
-        <span className="text-left leading-tight">
-          <span className="block text-[10px] uppercase tracking-wide text-white/60">
-            Download on the
-          </span>
-          <span className="block text-sm font-semibold">App Store</span>
-        </span>
-      </div>
-      <div
-        className="inline-flex min-w-[9.5rem] items-center gap-3 rounded-xl border border-border bg-ink px-4 py-3 text-white"
-        role="img"
-        aria-label="SchoolHub on Google Play for Android"
+      <a
+        href={siteConfig.playStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 min-w-[9.5rem] items-center gap-3 rounded-xl border border-border bg-ink px-4 py-3 text-white"
       >
         <AndroidIcon className="h-7 w-7 shrink-0 text-[#3DDC84]" />
         <span className="text-left leading-tight">
@@ -58,7 +34,7 @@ export function StoreBadges({ className }: StoreBadgesProps) {
           </span>
           <span className="block text-sm font-semibold">Google Play</span>
         </span>
-      </div>
+      </a>
     </div>
   );
 }

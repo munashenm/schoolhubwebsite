@@ -12,14 +12,14 @@ export const homeProductAreas = [
     id: "01",
     title: "Admissions & Student Management",
     summary:
-      "Online applications, enrolment, learner profiles, transfers, promotion and student cards.",
+      "Online applications, enrolment, learner profiles, transfers, promotion and printable QR learner cards.",
     href: "/features#student-management",
     points: [
       "Online applications",
       "Application review & enrolment",
       "Learner profiles & guardians",
       "Promotion & transfers",
-      "Student ID cards",
+      "Printable QR learner cards",
     ],
   },
   {
@@ -82,7 +82,7 @@ export const homeProductAreas = [
     id: "06",
     title: "Finance, Fees & Payroll",
     summary:
-      "Fees, finance and HR/payroll modules — delivered according to your institution’s roadmap.",
+      "Fee invoices, receipts, online card payments when enabled, and HR and payroll.",
     href: "/features#finance",
     points: [
       "Fee structures & balances",
@@ -127,7 +127,7 @@ export const featureCategories = [
     id: "student-management",
     title: "Student Management",
     description:
-      "From online application through enrolment, learner records, promotion and student cards.",
+      "From online application through enrolment, learner records, promotion and printable QR learner cards.",
     sections: [
       {
         title: "Online application",
@@ -558,7 +558,7 @@ export const moduleGroups: {
       { title: "Reporting", description: "Academic, attendance and administrative reports.", status: "available", href: "/features#reporting" },
       { title: "Portals", description: "Student, parent and teacher / lecturer access.", status: "available", href: "/features#portals" },
       { title: "Administration", description: "Institution setup, users and configuration.", status: "available", href: "/features#security" },
-      { title: "Mobile Apps", description: "Android and iOS apps for students, parents and staff.", status: "available", href: "/platform#mobile" },
+      { title: "Android app", description: "Published on Google Play for staff, parents and learners. No iOS app is published.", status: "available", href: "/platform#mobile" },
     ],
   },
   {
@@ -615,7 +615,7 @@ export const differentiators = [
   "Granular Super Admin permissions",
   "Student, parent and teacher / lecturer portals",
   "Multi-campus architecture on the product roadmap",
-  "Finance, fees and payroll modules on the roadmap",
+  "Fees, invoices, receipts and payroll",
   "Custom modules and integrations via Cyber Developers",
   "International academic configuration",
   "SLA-backed support from Cyber Developers",
@@ -633,7 +633,7 @@ export const communicationFeatures = [
 export const optionalModules = [
   {
     title: "Mobile Apps",
-    description: "Android and iOS apps for students, parents and staff. Web remains mobile-browser accessible.",
+    description: "Published Android app on Google Play. The website remains usable in a mobile browser. No iOS app is published.",
   },
   {
     title: "Biometric Attendance",

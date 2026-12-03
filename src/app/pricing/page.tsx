@@ -5,7 +5,6 @@ import { Container, Section } from "@/components/ui/Section";
 import { siteConfig } from "@/lib/config";
 import { defaultDescriptions, pageMeta } from "@/lib/pages";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta(
   "Pricing",
@@ -26,8 +25,8 @@ export default function PricingPage() {
       />
       <PageHero
         eyebrow="Pricing"
-        title="Simple packages for schools and colleges"
-        description="Start with core administration, grow into full academic operations, or talk to us about custom and multi-site needs."
+        title="R7 per active learner"
+        description="One standard price for South African schools, colleges and training institutions."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pricing" },
@@ -35,75 +34,60 @@ export default function PricingPage() {
       />
 
       <Section>
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {pricing.plans.map((plan) => (
-              <article
-                key={plan.id}
-                className={cn(
-                  "flex flex-col rounded-xl border p-6 sm:p-8",
-                  plan.highlighted
-                    ? "border-brand bg-brand-soft/40"
-                    : "border-border bg-surface",
-                )}
-              >
-                <h2 className="text-xl font-semibold text-ink">{plan.name}</h2>
-                <p className="mt-2 text-sm text-muted">{plan.description}</p>
-                <p className="mt-6 font-display text-3xl font-semibold text-ink">
-                  {plan.pricePerLearner != null ? (
-                    <>
-                      From {pricing.currencySymbol}
-                      {plan.pricePerLearner}
-                      <span className="ml-2 text-sm font-sans font-normal text-muted">
-                        {pricing.billingPeriod}
-                      </span>
-                    </>
-                  ) : (
-                    plan.customLabel
-                  )}
-                </p>
-                <ul className="mt-6 flex-1 space-y-2.5">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="text-sm text-ink-soft">
-                      · {feature}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8">
-                  <Button
-                    href="/demo"
-                    variant={plan.highlighted ? "primary" : "secondary"}
-                  >
-                    Request a Demo
-                  </Button>
-                </div>
-              </article>
-            ))}
-          </div>
+        <Container className="max-w-3xl">
+          <article className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+            <p className="text-sm font-medium text-brand">Standard</p>
+            <p className="mt-4 font-display text-4xl font-semibold text-ink">
+              {pricing.currencySymbol}
+              {pricing.pricePerLearner}
+              <span className="ml-2 text-sm font-sans font-normal text-muted">
+                {pricing.billingPeriod}
+              </span>
+            </p>
+            <p className="mt-4 text-sm text-muted">{pricing.disclaimer}</p>
+            <p className="mt-4 rounded-md bg-background px-4 py-3 text-sm text-ink">
+              {pricing.exampleLearners} active learners = {pricing.exampleMonthlyLabel} per
+              month, excluding VAT.
+            </p>
+            <ul className="mt-6 space-y-2.5">
+              {pricing.included.map((feature) => (
+                <li key={feature} className="text-sm text-ink-soft">
+                  · {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/demo">Request a Demo</Button>
+              <Button href="/contact" variant="secondary">
+                Contact sales
+              </Button>
+            </div>
+          </article>
 
-          <p className="mt-8 text-center text-sm text-muted">
-            {pricing.disclaimer}
-          </p>
+          <article className="mt-6 rounded-xl border border-border bg-background p-6 sm:p-8">
+            <p className="text-sm font-medium text-muted">Not included yet</p>
+            <h2 className="mt-2 text-xl font-semibold text-ink">Smart Campus</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              An upcoming optional solution for physical smart cards, RFID or NFC
+              attendance, staff biometrics, and parent arrival and departure
+              notices. Equipment supply is through Urban Focus. Installation and
+              technical support are through IT Guy Solutions. These hardware
+              features are not operational yet.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              Printable QR learner cards are included now. They are not the
+              planned physical card.
+            </p>
+            <div className="mt-6">
+              <Button href="/contact?topic=smart-campus" variant="secondary">
+                Register interest
+              </Button>
+            </div>
+          </article>
 
           {pricing.showContactForVolume ? (
-            <p className="mt-3 text-center text-sm text-muted">
-              {pricing.volumeNote}{" "}
-              <a
-                href="/contact"
-                className="font-medium text-brand hover:underline"
-              >
-                Contact sales
-              </a>
-              .
-            </p>
+            <p className="mt-6 text-sm text-muted">{pricing.volumeNote}</p>
           ) : null}
-
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button href="/demo">Request a Demo</Button>
-            <Button href="/contact" variant="secondary">
-              Ask about volume pricing
-            </Button>
-          </div>
         </Container>
       </Section>
 

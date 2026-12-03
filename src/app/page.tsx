@@ -35,17 +35,17 @@ const homeFaqs = [
   {
     question: "What is SchoolHub SA?",
     answer:
-      "SchoolHub SA is a school, college and education management platform covering admissions, learners, academics, attendance, communication, reporting and administration — broader than an LMS. Finance and multi-campus modules are on the product roadmap.",
+      "SchoolHub SA is a platform for South African schools, colleges and training institutions. It covers admissions, learners, academics, attendance, fees, communication and administration.",
   },
   {
     question: "Is SchoolHub only for South African schools?",
     answer:
-      "No. South Africa is a primary market, but SchoolHub is designed for institutions across Africa and beyond, with configurable academic structures for schools and colleges.",
+      "SchoolHub SA is positioned for South African schools, colleges, TVETs and training centres.",
   },
   {
     question: "Does SchoolHub include finance and payroll?",
     answer:
-      "Finance, fees, HR and payroll are planned SchoolHub product modules. Core academic and administration modules are available today — ask during a demo about roadmap timing for your institution.",
+      "Yes. Fee invoices, receipts, online card payments when the school enables them, and HR and payroll are in the product. Smart Campus hardware is an upcoming option and is not operational yet.",
   },
 ];
 
@@ -122,12 +122,12 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-brand">SchoolHub Mobile</p>
             <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-ink">
-              SchoolHub Mobile for Android &amp; iOS
+              SchoolHub on Google Play
             </h2>
             <p className="mt-4 max-w-2xl text-muted">
-              Native apps for students, parents and teachers / lecturers —
-              alongside the SchoolHub web platform, which remains accessible from
-              mobile browsers wherever your institution works.
+              The published Android app opens the SchoolHub site for staff,
+              learners and parents. The same portals remain available in a
+              mobile browser. An iOS app is not published.
             </p>
             <div className="mt-6">
               <StoreBadges />

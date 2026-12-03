@@ -21,9 +21,9 @@ export function Hero() {
             Run Your Entire Institution From One Platform
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/72 sm:text-lg">
-            Manage admissions, learners, academics, attendance, communication,
-            reporting and administration from one secure platform — with finance
-            and multi-campus modules on the SchoolHub roadmap.
+            Manage admissions, learners, academics, attendance, fees and
+            communication for a South African school, college or training
+            institution from one secure platform.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button
@@ -44,8 +44,7 @@ export function Hero() {
             </Button>
           </div>
           <p className="mt-6 text-sm text-white/55">
-            Designed for institutions everywhere. Suitable for schools,
-            colleges, academies and training institutions.
+            {siteConfig.positioning}
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-wide text-white/50">
             <li>Schools &amp; colleges</li>

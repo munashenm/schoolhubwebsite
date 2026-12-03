@@ -7,7 +7,7 @@ import { contactEnquiryTypes, institutionTypes } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "mt-1.5 w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-muted-soft focus:border-brand focus:outline-none focus:ring-2 focus:ring-[var(--ring)]";
+  "mt-1.5 min-h-11 w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-muted-soft focus:border-brand focus:outline-none focus:ring-2 focus:ring-[var(--ring)]";
 
 const labelClass = "block text-sm font-medium text-ink";
 

@@ -35,7 +35,7 @@ export function pageMeta(
 }
 
 export const defaultDescriptions = {
-  platform: `Explore the ${siteConfig.name} school, college and education management platform — admissions, academics, attendance, portals, finance roadmap and administration.`,
+  platform: `Explore ${siteConfig.name} for South African schools, colleges and training institutions — admissions, academics, attendance, fees, portals and administration.`,
   features: `SchoolHub features: student management, academics, attendance, communication, finance, HR & payroll, portals, reporting, security and integrations.`,
   modules: `SchoolHub modules for schools and colleges — core, business, operations, integrations and optional add-ons.`,
   solutions: `SchoolHub solutions for schools, colleges, training institutions and multi-campus organisations.`,
@@ -44,7 +44,7 @@ export const defaultDescriptions = {
   training: `Learner management for academies, skills centres and professional training organisations.`,
   multiCampus: `Multi-campus school and college management for organisations operating across multiple sites.`,
   integrations: `SchoolHub integrations including SMS, email and SA-SAMS integration roadmap for South African institutions.`,
-  pricing: `SchoolHub pricing for schools and colleges — Starter from R10 per learner / month, plus Professional and Enterprise packages. Contact us for volume pricing.`,
+  pricing: `SchoolHub SA costs R7 per active learner per month, excluding VAT. 250 active learners is R1,750 per month. Smart Campus hardware is an upcoming option.`,
   security: `Security practices for SchoolHub: authentication, granular RBAC, cloud deployment, backups and POPIA/GDPR-conscious configuration.`,
   support: `SchoolHub support and configurable SLAs with Cyber Developers.`,
   about: `About SchoolHub SA — a school, college and education management platform developed by Cyber Developers.`,

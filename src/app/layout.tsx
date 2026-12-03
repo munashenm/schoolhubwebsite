@@ -82,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} h-full`}>
+    <html lang="en-ZA" className={`${sans.variable} ${display.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased">
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={softwareApplicationJsonLd()} />

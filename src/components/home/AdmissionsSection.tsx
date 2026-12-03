@@ -53,13 +53,13 @@ export function FinanceSpotlight() {
   return (
     <FeatureSpotlight
       id="finance"
-      eyebrow="Finance & fees · roadmap"
-      title="Fees, finance and payroll on the SchoolHub roadmap"
-      description="Core academic and administration modules are available today. Fee structures, balances, collections and payroll are planned product modules — ask us about timing for your institution."
+      eyebrow="Finance & fees"
+      title="Fees, invoices and payroll"
+      description="Fee structures, invoices, receipts and payroll are in the product. Online card payments run when the school turns a gateway on."
       items={financeItems}
       screenshot={screenshots.analytics}
       tone="surface"
-      note="Status: planned. Finance, fees, HR and payroll are not claimed as fully live capabilities until your implementation confirms them."
+      note="Printable QR learner cards are included. Physical smart cards, RFID or NFC readers and staff biometrics are the upcoming Smart Campus option and are not operational."
     />
   );
 }

@@ -33,7 +33,7 @@ export default function PlatformPage() {
       <PageHero
         eyebrow="Platform"
         title="One platform for institutional operations"
-        description="SchoolHub is a School, College & Education Management Platform — admissions, academics, attendance, communication, finance roadmap, portals and administration working together. Broader than an LMS."
+        description="SchoolHub is a school, college and training-institution platform for South Africa — admissions, academics, attendance, fees, communication, portals and administration."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Platform" },
@@ -106,7 +106,7 @@ export default function PlatformPage() {
             Browser-based access, centralised information and secure sign-in —
             without depending on a single school computer. Supports multi-location
             and multi-campus institutions. SchoolHub Mobile is available for
-            Android and iOS.
+            Android on Google Play.
           </p>
           <div className="mt-6">
             <StoreBadges />
