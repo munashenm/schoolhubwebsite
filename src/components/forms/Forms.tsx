@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/config";
 import { submitMarketingForm } from "@/lib/forms";
 import { contactEnquiryTypes, institutionTypes } from "@/lib/navigation";
@@ -28,6 +28,11 @@ export function DemoForm({ className }: DemoFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const submissionId = useRef(
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `demo${Date.now()}`,
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -39,6 +44,7 @@ export function DemoForm({ className }: DemoFormProps) {
 
     const result = await submitMarketingForm({
       formType: "demo",
+      submissionId: submissionId.current,
       firstName: String(fd.get("firstName") || ""),
       lastName: String(fd.get("lastName") || ""),
       name: `${fd.get("firstName") || ""} ${fd.get("lastName") || ""}`.trim(),
@@ -49,6 +55,7 @@ export function DemoForm({ className }: DemoFormProps) {
       email: String(fd.get("email") || ""),
       phone: String(fd.get("phone") || ""),
       learners: String(fd.get("learners") || ""),
+      enquiryType: String(fd.get("enquiryType") || "demo"),
       message: String(fd.get("message") || ""),
       website: String(fd.get("website") || ""),
     });
@@ -215,6 +222,15 @@ export function DemoForm({ className }: DemoFormProps) {
           />
         </div>
         <div className="sm:col-span-2">
+          <label htmlFor="demoRequestType" className={labelClass}>
+            Request
+          </label>
+          <select id="demoRequestType" name="enquiryType" className={fieldClass} defaultValue="demo">
+            <option value="demo">Demonstration</option>
+            <option value="trial">Trial, reviewed by an administrator</option>
+          </select>
+        </div>
+        <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
             Message
           </label>
@@ -240,6 +256,7 @@ export function DemoForm({ className }: DemoFormProps) {
         {pending ? "Sending…" : "Request Your SchoolHub Demo"}
       </button>
       <p className="mt-3 text-xs text-muted">
+        SchoolHub reviews every request. Sending this form does not activate a trial, create an institution, or grant access.
         Submitted details are emailed to the SchoolHub team at{" "}
         {siteConfig.parentCompany.name}.
       </p>
@@ -251,6 +268,11 @@ export function ContactForm({ className }: { className?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const submissionId = useRef(
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `contact${Date.now()}`,
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -262,6 +284,7 @@ export function ContactForm({ className }: { className?: string }) {
 
     const result = await submitMarketingForm({
       formType: "contact",
+      submissionId: submissionId.current,
       name: String(fd.get("name") || ""),
       email: String(fd.get("email") || ""),
       institution: String(fd.get("institution") || ""),
