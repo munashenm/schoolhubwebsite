@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/config";
 import { submitMarketingForm } from "@/lib/forms";
@@ -98,6 +99,16 @@ export function DemoForm({ className }: DemoFormProps) {
           >
             {siteConfig.phone.display}
           </a>
+          .
+        </p>
+        <p className="mt-4 text-muted">
+          While you wait, watch the{" "}
+          <Link
+            href="/training"
+            className="font-medium text-brand underline-offset-2 hover:underline"
+          >
+            SchoolHub training tours
+          </Link>
           .
         </p>
       </div>
