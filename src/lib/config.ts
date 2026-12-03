@@ -47,9 +47,9 @@ export const siteConfig = {
       "Cyber Developers develops custom business applications, workflow systems, cloud platforms and digital solutions.",
   },
   social: {
-    linkedin: "",
-    twitter: "",
-    facebook: "",
+    facebook: "https://www.facebook.com/people/SchoolHub-SA/61595656660767/",
+    linkedin: "https://www.linkedin.com/company/145353406/",
+    youtube: "https://www.youtube.com/watch?v=A-IfeK9UzDM&list=PLK-Fa1czypUk",
   },
   markets: {
     primary: ["South Africa"],

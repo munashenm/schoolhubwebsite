@@ -51,7 +51,22 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "Integrations", href: "/integrations" },
-  { label: "Resources", href: "/resources" },
+  {
+    label: "Resources",
+    href: "/resources",
+    children: [
+      {
+        label: "Training & Resources",
+        href: "/training",
+        description: "Role-by-role tours of SchoolHub SA",
+      },
+      {
+        label: "Product guides",
+        href: "/resources",
+        description: "Platform, features and security",
+      },
+    ],
+  },
   {
     label: "Company",
     href: "/about",
@@ -96,6 +111,7 @@ export const footerNav = {
     },
   ],
   resources: [
+    { label: "Training & Resources", href: "/training" },
     { label: "Resources", href: "/resources" },
     { label: "Pricing", href: "/pricing" },
     { label: "Privacy Policy", href: "/privacy" },

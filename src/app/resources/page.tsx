@@ -13,6 +13,11 @@ export const metadata: Metadata = pageMeta(
 
 const resources = [
   {
+    title: "Training & Resources",
+    href: "/training",
+    description: "Role-by-role tours of the live SchoolHub SA platform.",
+  },
+  {
     title: "Platform overview",
     href: "/platform",
     description: "How SchoolHub connects institutional operations.",

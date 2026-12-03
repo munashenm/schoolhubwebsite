@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "@/components/ui/Section";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { siteConfig } from "@/lib/config";
 import { footerNav } from "@/lib/navigation";
 
@@ -79,6 +80,7 @@ export function Footer() {
                 {siteConfig.phone.display}
               </a>
             </p>
+            <SocialLinks className="mt-5" />
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">

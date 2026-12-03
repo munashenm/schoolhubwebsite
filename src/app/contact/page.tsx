@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/Forms";
 import { JsonLd, PageHero } from "@/components/ui/PagePrimitives";
 import { Container, Section } from "@/components/ui/Section";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { siteConfig } from "@/lib/config";
 import { contactEnquiryTypes } from "@/lib/navigation";
 import { defaultDescriptions, pageMeta } from "@/lib/pages";
@@ -69,9 +70,13 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="font-medium text-brand hover:underline"
                 >
-                  {siteConfig.parentCompany.name}
-                </a>
-              </p>
+                {siteConfig.parentCompany.name}
+              </a>
+            </p>
+              <div className="pt-3">
+                <h2 className="text-sm font-semibold text-ink">Official channels</h2>
+                <SocialLinks tone="light" className="mt-3" />
+              </div>
             </div>
           </div>
           <div className="lg:col-span-8">
